@@ -5,9 +5,14 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Build APK with Docker
+      - name: Install dependencies
         run: |
-          docker run --rm -v $PWD:/home/user/app -w /home/user/app kivy/buildozer:latest bash -c "echo y | buildozer android debug"
+          sudo apt update
+          sudo apt install -y python3-pip openjdk-17-jdk unzip git zip
+          pip3 install --upgrade buildozer Cython==0.29.36
+      - name: Build APK
+        run: |
+          yes | buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
