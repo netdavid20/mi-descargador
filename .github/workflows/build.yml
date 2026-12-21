@@ -2,13 +2,12 @@ name: Build APK
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: kivy/buildozer:latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Build APK
-        run: buildozer android debug
+      - name: Build APK with Docker
+        run: |
+          docker run --rm -v $PWD:/home/user/app -w /home/user/app kivy/buildozer:latest buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
