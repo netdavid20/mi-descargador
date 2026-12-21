@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build APK with Docker
         run: |
-          docker run --rm -v $PWD:/home/user/app -w /home/user/app --user user kivy/buildozer:latest bash -c "echo y | buildozer android debug"
+          docker run --rm -v $PWD:/home/user/app -w /home/user/app kivy/buildozer:latest bash -c "echo y | buildozer android debug"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
